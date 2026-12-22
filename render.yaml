@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: art-ssrf-security-backend
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: DEFAULT_ALLOWED_SCHEMES
+        value: https,http
+      - key: MAX_REDIRECTS
+        value: "5"
+      - key: MAX_URL_LENGTH
+        value: "4096"
+      - key: MAX_DECODE_ITERATIONS
+        value: "5"
+      - key: CORS_ORIGINS
+        value: "*"
